@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aliya Nagaria — Pre-Med Researcher & EMT</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@300;400;500&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f5f2eb;
+    --cream: #ede9df;
+    --accent: #2c5f4a;
+    --accent-light: #4a8c6e;
+    --rule: #c8c0b0;
+    --muted: #7a7060;
+    --highlight: #e8f0ec;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 56px;
+  }
+
+  .nav-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 56px;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 64px 80px 80px;
+    border-right: 1px solid var(--rule);
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+
+  .hero-name {
+    font-size: clamp(52px, 5vw, 76px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-family: 'Spectral', serif;
+    font-size: 20px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  .hero-bio {
+    font-size: 16px;
+    color: #3a3530;
+    max-width: 420px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 6px 14px;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    background: transparent;
+    transition: all 0.2s;
+  }
+
+  .tag.accent {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .hero-right {
+    display: flex; flex-direction: column;
+    padding: 80px 64px;
+  }
+
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border: 1px solid var(--rule);
+    margin-bottom: 40px;
+  }
+
+  .stat-cell {
+    padding: 28px 28px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .stat-cell:nth-child(even) { border-right: none; }
+  .stat-cell:nth-last-child(-n+2) { border-bottom: none; }
+
+  .stat-num {
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .contact-block {
+    border: 1px solid var(--rule);
+    padding: 28px;
+    background: var(--cream);
+  }
+
+  .contact-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .contact-block a {
+    display: block;
+    font-size: 15px;
+    color: var(--accent);
+    text-decoration: none;
+    margin-bottom: 6px;
+  }
+
+  .contact-block a:hover { text-decoration: underline; }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 80px;
+    border-top: 1px solid var(--rule);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 48px;
+    margin-bottom: 64px;
+    align-items: start;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    padding-top: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(32px, 3vw, 46px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* ── RESEARCH GRID ── */
+  .research-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0;
+  }
+
+  .research-entry {
+    display: contents;
+  }
+
+  .research-entry-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 28px 32px 28px 0;
+    border-top: 1px solid var(--rule);
+    letter-spacing: 0.05em;
+  }
+
+  .research-entry-content {
+    padding: 28px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .research-entry-title {
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+
+  .research-entry-org {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .research-entry-desc {
+    font-size: 15.5px;
+    color: #4a453e;
+    line-height: 1.75;
+    max-width: 700px;
+  }
+
+  .pub-badge {
+    display: inline-block;
+    margin-top: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    background: var(--highlight);
+    color: var(--accent);
+    border: 1px solid #b8d4c4;
+  }
+
+  /* ── PUBLICATIONS ── */
+  .pub-list {
+    display: flex; flex-direction: column; gap: 0;
+  }
+
+  .pub-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    border-top: 1px solid var(--rule);
+    padding: 28px 0;
+  }
+
+  .pub-journal {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding-right: 32px;
+    line-height: 1.5;
+  }
+
+  .pub-title {
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* ── MEDICAL / TWO-COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+
+  .med-card {
+    background: var(--cream);
+    padding: 36px 36px;
+    border: 1px solid var(--rule);
+  }
+
+  .med-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .med-card-title {
+    font-size: 21px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .med-card-org {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  .med-card-body {
+    font-size: 15px;
+    color: #4a453e;
+    line-height: 1.75;
+  }
+
+  .med-card-hours {
+    margin-top: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ── AWARDS ── */
+  .awards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--rule);
+  }
+
+  .award-cell {
+    padding: 36px 32px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .awards-grid .award-cell:nth-child(3n) { border-right: none; }
+  .awards-grid .award-cell:nth-last-child(-n+3) { border-bottom: none; }
+
+  .award-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .award-name {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .award-body {
+    font-size: 14px;
+    color: #5a5348;
+    line-height: 1.65;
+    font-style: italic;
+  }
+
+  /* ── CLUBS ── */
+  .clubs-list { display: flex; flex-direction: column; gap: 0; }
+
+  .club-row {
+    display: grid;
+    grid-template-columns: 200px 1fr auto;
+    align-items: start;
+    padding: 24px 0;
+    border-top: 1px solid var(--rule);
+    gap: 32px;
+  }
+
+  .club-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-top: 3px;
+  }
+
+  .club-name { font-size: 17px; font-weight: 500; }
+  .club-desc { font-size: 14.5px; color: var(--muted); font-style: italic; margin-top: 4px; }
+
+  .club-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-top: 4px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 48px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  footer.visible { opacity: 1; transform: translateY(0); }
+
+  .footer-name {
+    font-size: 28px;
+    font-style: italic;
+  }
+
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-left > *:nth-child(5) { animation-delay: 0.5s; }
+
+  .hero-right > * {
+    animation: fadeUp 0.7s ease both;
+    animation-delay: 0.4s;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { border-right: none; border-bottom: 1px solid var(--rule); padding: 60px 32px; }
+    .hero-right { padding: 48px 32px; }
+    section { padding: 64px 32px; }
+    .section-header { grid-template-columns: 1fr; gap: 12px; }
+    .research-grid { grid-template-columns: 1fr; }
+    .research-entry-date { border-top: none; padding: 0; margin-bottom: 8px; }
+    .research-entry-content { border-top: none; padding-top: 0; }
+    .two-col { grid-template-columns: 1fr; }
+    .awards-grid { grid-template-columns: 1fr; }
+    .awards-grid .award-cell { border-right: none; border-bottom: 1px solid var(--rule); }
+    .pub-item, .club-row { grid-template-columns: 1fr; gap: 8px; }
+    nav { padding: 0 24px; }
+    footer { padding: 40px 32px; flex-direction: column; gap: 16px; text-align: center; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-name">Aliya Nagaria</div>
+  <ul class="nav-links">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#medical">Medical</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#clubs">Activities</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-label">Pre-Med · Researcher · EMT</div>
+    <h1 class="hero-name">Aliya<br><em>Nagaria</em></h1>
+    <div class="hero-title">Molecular Biology & Biochemistry, Rutgers Honors College</div>
+    <p class="hero-bio">
+      A first-year honors student at Rutgers University with a passion for biomedical research, 
+      clinical medicine, and community service. Currently investigating the microbiome's role in 
+      early-life hepatic development at CABM and serving as a certified EMT.
+    </p>
+    <div class="hero-tags">
+      <span class="tag accent">CABM Researcher</span>
+      <span class="tag">NREMT Certified</span>
+      <span class="tag">4× Published</span>
+      <span class="tag">Honors College</span>
+      <span class="tag">Pre-Med</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-cell">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Research Publications</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">650+</div>
+        <div class="stat-label">Research Hours</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">250+</div>
+        <div class="stat-label">EMT Hours</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">3.6</div>
+        <div class="stat-label">University GPA</div>
+      </div>
+    </div>
+
+    <div class="contact-block">
+      <div class="contact-title">Contact</div>
+      <a href="mailto:aliyanagaria@gmail.com">aliyanagaria@gmail.com</a>
+      <a href="mailto:ann71@scarletmail.rutgers.edu">ann71@scarletmail.rutgers.edu</a>
+      <a href="tel:7327732888">(732) 773-2888</a>
+      <div style="margin-top:12px; font-family:'DM Mono',monospace; font-size:11px; color:var(--muted);">Toms River, NJ · Rutgers University, New Brunswick</div>
+    </div>
+  </div>
+</div>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-header">
+    <div class="section-num">01 ——</div>
+    <h2 class="section-title">Research<br><em>Experience</em></h2>
+  </div>
+
+  <div class="research-grid">
+
+    <div class="research-entry">
+      <div class="research-entry-date">Oct 2024 – Present</div>
+      <div class="research-entry-content">
+        <div class="research-entry-title">Undergraduate Research Assistant</div>
+        <div class="research-entry-org">CABM · Blaser Laboratory, Rutgers University</div>
+        <div class="research-entry-desc">Working with PhD candidate Meifan Zhang on early-life antibiotic-induced obesity, focusing on adipose tissue, liver function, and antibiotic resistance comparisons between conventional and germ-free mice. Dedicating 10–12 hours per week.</div>
+      </div>
+    </div>
+
+    <div class="research-entry">
+      <div class="research-entry-date">Jun – Jul 2025</div>
+      <div class="research-entry-content">
+        <div class="research-entry-title">CABM SURE Summer Researcher</div>
+        <div class="research-entry-org">Center for Advanced Biomedical Research, Rutgers</div>
+        <div class="research-entry-desc">400-hour intensive summer research program investigating the role of the microbiome in early-life hepatic development. Collected, analyzed, and presented findings to a panel of expert judges — awarded <strong>1st place</strong> in category at the SURE 2025 Poster Symposium.</div>
+        <span class="pub-badge">🏆 1st Place · SURE 2025 Symposium</span>
+      </div>
+    </div>
+
+    <div class="research-entry">
+      <div class="research-entry-date">Dec 2022 – Jun 2023</div>
+      <div class="research-entry-content">
+        <div class="research-entry-title">Independent Fatty Liver Disease Research</div>
+        <div class="research-entry-org">Collaboration with UCLA PhD Candidate Emily Peluso-Smith</div>
+        <div class="research-entry-desc">Researched the effects of gut bacterial variations on progression of non-alcoholic fatty liver disease (NAFLD), focusing on metabolism, obesity, cardiovascular pathology, and T2 diabetes.</div>
+        <span class="pub-badge">Published · Journal of High School Science</span>
+      </div>
+    </div>
+
+    <div class="research-entry">
+      <div class="research-entry-date">Jun – Sep 2023</div>
+      <div class="research-entry-content">
+        <div class="research-entry-title">Cambridge International Research Scholar</div>
+        <div class="research-entry-org">With Dr. Akman, PhD (Pharmacology) & Dr. Tuncer, PhD (Molecular Biology)</div>
+        <div class="research-entry-desc">Independently researched the effect of CDKN2A — a gene regulating protein production and cell growth — on glioblastoma multiforme (GBM), an aggressive and often fatal form of brain cancer.</div>
+        <span class="pub-badge">Published · Curieux Academic Journal, May 2024</span>
+      </div>
+    </div>
+
+    <div class="research-entry">
+      <div class="research-entry-date">Aug – Sep 2023</div>
+      <div class="research-entry-content">
+        <div class="research-entry-title">Student Researcher · Rutgers vWISE</div>
+        <div class="research-entry-org">Rutgers University</div>
+        <div class="research-entry-desc">Utilized DNA sequencing platforms including 4Peaks to isolate DNA from duckweed (Landoltia punctata), identify specific coding regions, and contribute sequence data to the scientific community.</div>
+        <span class="pub-badge">2× Published · National Library of Medicine</span>
+      </div>
+    </div>
+
+    <div class="research-entry">
+      <div class="research-entry-date">May – Sep 2022</div>
+      <div class="research-entry-content">
+        <div class="research-entry-title">Research Assistant</div>
+        <div class="research-entry-org">Amici Research Company</div>
+        <div class="research-entry-desc">Collected and organized clinical data from 100+ patient records during virtual physician visits for an Alzheimer's drug trial, transferring entries to research databases to support novel drug development.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-header">
+    <div class="section-num">02 ——</div>
+    <h2 class="section-title">Research<br><em>Publications</em></h2>
+  </div>
+
+  <div class="pub-list">
+    <div class="pub-item">
+      <div class="pub-journal">Journal of High School Science<br>2023</div>
+      <div class="pub-title">Can cirrhosis secondary to NASH be related to the alteration of bile acids caused by bacterial dysbiosis?</div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-journal">Curieux Academic Journal<br>May 2024, Part I</div>
+      <div class="pub-title">Introduction to CDKN2A</div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-journal">National Library of Medicine<br>2023</div>
+      <div class="pub-title">Landoltia punctata clone WJ09ANJ4.18 sequence, mRNA sequence</div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-journal">National Library of Medicine<br>2023</div>
+      <div class="pub-title">Landoltia punctata clone WJ09ANJ3.18 myo-inositol-1-phosphate synthase-like mRNA, partial sequence</div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDICAL EXPERIENCE -->
+<section id="medical">
+  <div class="section-header">
+    <div class="section-num">03 ——</div>
+    <h2 class="section-title">Medical<br><em>Experience</em></h2>
+  </div>
+
+  <div class="two-col">
+    <div class="med-card">
+      <div class="med-card-label">EMT · Work</div>
+      <div class="med-card-title">Nationally Registered EMT</div>
+      <div class="med-card-org">Quality Medical Transport · May 2025 – Present</div>
+      <div class="med-card-body">Completed the nationally recognized EMT course and passed the NREMT exam. Holds BLS & CPR certification. Provides pre-hospital emergency care, assesses patient conditions, administers first aid, and ensures safe transport to medical facilities.</div>
+      <div class="med-card-hours">250+ hours completed</div>
+    </div>
+
+    <div class="med-card">
+      <div class="med-card-label">Volunteering</div>
+      <div class="med-card-title">Emergency Room Student Volunteer</div>
+      <div class="med-card-org">Robert Wood Johnson Hospital · Dec 2024 – Present</div>
+      <div class="med-card-body">Supporting ER operations through patient visits, gift shop management, and directing and escorting visitors. Dedicated 8 hours per week to hospital service.</div>
+      <div class="med-card-hours">8 hrs/week · Ongoing</div>
+    </div>
+
+    <div class="med-card">
+      <div class="med-card-label">Shadowing</div>
+      <div class="med-card-title">Clinical Shadow · Internal Medicine</div>
+      <div class="med-card-org">Dr. Rimmi Sobti, M.D. · Community Medical Center · 2023 & 2024</div>
+      <div class="med-card-body">Observed clinical and office procedures in internal medicine. Learned patient interaction best practices, and documented patient data in the patient portal to support efficient test result turnaround.</div>
+      <div class="med-card-hours">50 hours shadowed</div>
+    </div>
+
+    <div class="med-card">
+      <div class="med-card-label">Volunteering</div>
+      <div class="med-card-title">Volunteer & Nurse's Aid</div>
+      <div class="med-card-org">Rose Garden Nursing Home & Rehabilitation Center · Mar – Oct 2023</div>
+      <div class="med-card-body">Assisted with resident meals, verified medication dosages, alerted nursing staff to patient concerns, and tracked essential supplies for care and activities. Built meaningful relationships with long-term residents.</div>
+      <div class="med-card-hours">~250 hours accumulated</div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-header">
+    <div class="section-num">04 ——</div>
+    <h2 class="section-title">Honors &<br><em>Awards</em></h2>
+  </div>
+
+  <div class="awards-grid">
+    <div class="award-cell">
+      <div class="award-year">2021 – 2023</div>
+      <div class="award-name">Gold Medal Congressional Award</div>
+      <div class="award-body">U.S. Congress — Completed 400 hrs service, 200 hrs personal development, 200 hrs fitness, and planned a 5-day international trip.</div>
+    </div>
+    <div class="award-cell">
+      <div class="award-year">2025</div>
+      <div class="award-name">SURE 2025 Symposium — 1st Place</div>
+      <div class="award-body">Awarded first place in category for presentation of microbiome and early-life hepatic development research to CABM faculty and expert judges.</div>
+    </div>
+    <div class="award-cell">
+      <div class="award-year">May 2023</div>
+      <div class="award-name">Certificate of Merit</div>
+      <div class="award-body">Society of Women Engineers — Demonstrated excellence in AP Chemistry and AP Calculus, with active participation in teacher review sessions.</div>
+    </div>
+    <div class="award-cell">
+      <div class="award-year">July 2023</div>
+      <div class="award-name">AP Scholar with Honor</div>
+      <div class="award-body">College Board — AP Chemistry (4), AP Calculus AB (4), AP Lang & Comp (4), AP Seminar (3).</div>
+    </div>
+    <div class="award-cell">
+      <div class="award-year">2023 – 2024</div>
+      <div class="award-name">National Honors Society</div>
+      <div class="award-body">Participated in Rowan University Biomedical Engineering summer program exploring AI's future role in surgery and medical innovation.</div>
+    </div>
+    <div class="award-cell">
+      <div class="award-year">2020 – 2024</div>
+      <div class="award-name">High School Swim Awards</div>
+      <div class="award-body">Rookie of the Year (Fr.), Highest Point Scorer (So. & Jr.), Captain's Award and MVP (Sr.) — Toms River East Lady Raiders.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CLUBS & ACTIVITIES -->
+<section id="clubs">
+  <div class="section-header">
+    <div class="section-num">05 ——</div>
+    <h2 class="section-title">Leadership &<br><em>Activities</em></h2>
+  </div>
+
+  <div class="clubs-list">
+
+    <div class="club-row">
+      <div class="club-role">Executive Board</div>
+      <div>
+        <div class="club-name">Zeta Tau Alpha — VP Inclusion & Belonging</div>
+        <div class="club-desc">Championed diversity and equity initiatives; also serves as Director of Virtual Recruitment, liaising with 600+ potential new members.</div>
+      </div>
+      <div class="club-date">Mar 2025 – Present</div>
+    </div>
+
+    <div class="club-row">
+      <div class="club-role">Executive Board</div>
+      <div>
+        <div class="club-name">Rutgers Panhellenic — VP Programming</div>
+        <div class="club-desc">Leads large-scale cross-chapter events fostering unity across Panhellenic; manages logistics, budgets, and campus partnerships.</div>
+      </div>
+      <div class="club-date">Jan 2026 – Present</div>
+    </div>
+
+    <div class="club-row">
+      <div class="club-role">Director of Service</div>
+      <div>
+        <div class="club-name">Global Surgery Student Alliance</div>
+        <div class="club-desc">Bridges gaps in global surgical access through community service projects and outreach, connecting local organizations to address health equity.</div>
+      </div>
+      <div class="club-date">Aug 2025 – Present</div>
+    </div>
+
+    <div class="club-row">
+      <div class="club-role">Certified Sitter</div>
+      <div>
+        <div class="club-name">Rutgers Seeing Eye Puppy Club</div>
+        <div class="club-desc">Trains and socializes guide dog puppies through weekly meetings and certified sitting sessions — 2–3 hrs/week.</div>
+      </div>
+      <div class="club-date">Sep 2024 – Present</div>
+    </div>
+
+    <div class="club-row">
+      <div class="club-role">Competitive Swimmer</div>
+      <div>
+        <div class="club-name">Rutgers University Club Swim Team</div>
+        <div class="club-desc">Training toward a club national qualifying time in butterfly events. 5 hrs/week across team and individual morning practices.</div>
+      </div>
+      <div class="club-date">Sep 2024 – Present</div>
+    </div>
+
+    <div class="club-row">
+      <div class="club-role">President / 4-Year Member</div>
+      <div>
+        <div class="club-name">Key Club — Toms River High School East</div>
+        <div class="club-desc">Led year-long school supply drives (400+ items donated), Color Runs, beach clean-ups, and food drives. Recipient of the Greater Kiwanis Scholarship.</div>
+      </div>
+      <div class="club-date">Sep 2020 – Jun 2024</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Aliya Nagaria</div>
+  <div class="footer-note">Rutgers University · New Brunswick, NJ · January 2026</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.07 });
+
+  document.querySelectorAll('section, footer').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
